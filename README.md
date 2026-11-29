@@ -90,6 +90,25 @@ ctest --test-dir build --output-on-failure
 
 To collect code coverage information, run CMake with the `-DSPHERE_N_ENABLE_COVERAGE=ON` option (GCC/Clang only) and build the `coverage` target.
 
+### Build with xmake
+
+An equivalent `xmake.lua` is provided for the [xmake](https://xmake.io) build system.
+It expects the [lds-gen-cpp](https://github.com/luk036/lds-gen-cpp) checkout as a sibling directory (`../lds-gen-cpp`).
+
+```bash
+xmake f -m release -y              # configure
+xmake -y                          # build library + tests
+xmake test -v                     # run the doctest suite
+
+xmake f -m release -y --tests=n   # configure without tests
+xmake f -m release -y --native=y  # tune release builds for the host CPU
+
+xmake install -o staging          # install headers, library, CMake package files
+```
+
+`--native=y` enables `-march=native` / `/arch:AVX2` for release builds; it is off
+by default so that artifacts stay portable.
+
 ### Run clang-format
 
 Use the following commands from the project's root directory to check and fix C++ and CMake source style.

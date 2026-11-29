@@ -56,11 +56,19 @@ No CMake option; pass the flags yourself, e.g.
 `-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"`.
 
 ### xmake (Alternative)
+
+`xmake.lua` mirrors the CMake library and test targets and expects `lds-gen-cpp` as a sibling directory (`../lds-gen-cpp`).
+
 ```bash
-xmake              # Build
-xmake test         # Run tests
-xmake run test_sphere_n
+xmake f -m release -y              # configure
+xmake -y                          # build library + tests
+xmake test -v                     # run the doctest suite
+xmake f -m release -y --tests=n   # configure without tests
+xmake f -m release -y --native=y  # tune release builds for the host CPU
+xmake install -o staging          # install headers, library, CMake package files
 ```
+
+`--native=y` is off by default so that artifacts stay portable.
 
 ---
 
